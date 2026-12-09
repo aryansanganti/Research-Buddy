@@ -22,7 +22,7 @@ const AnalysisDashboard: React.FC<AnalysisDashboardProps> = ({ result, files }) 
     { id: 'code', label: 'Code', icon: FileText },
     { id: 'logic', label: 'Logic', icon: Beaker },
     { id: 'variants', label: 'Variants', icon: GitBranch },
-    { id: 'chat', label: 'Chat', icon: MessageSquare },
+    ...(files.length > 0 ? [{ id: 'chat', label: 'Chat', icon: MessageSquare } as const] : []),
   ];
 
   const handleExportJSON = () => {
