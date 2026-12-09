@@ -1,0 +1,8 @@
+Research Buddy example paper (synthetic)
+
+Methods. We trained a ResNet-18 classifier on CIFAR-10 for 100 epochs.
+The optimizer was SGD with an initial learning rate of 0.1 and batch size of 128.
+Input images were normalized, randomly cropped, and horizontally flipped.
+
+Evaluation. The evaluation criterion is top-1 classification accuracy.
+The example reports no accuracy measurements, seed, or initialization details.

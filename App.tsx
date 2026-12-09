@@ -6,6 +6,7 @@ import FeatureCarousel from './components/FeatureCarousel';
 import AnalysisDashboard from './components/AnalysisDashboard';
 
 import { AnalysisResult, AnalysisStatus, FileData } from './types';
+import { MOCK_ANALYSIS_RESULT } from './constants';
 import { analyzePaper, readFileAsBase64 } from './services/geminiService';
 
 const LOADING_STEPS = [
@@ -14,7 +15,7 @@ const LOADING_STEPS = [
   "Parsing visual figures...",
   "Cross-referencing methods...",
   "Resolving contradictions...",
-  "Generating executable code...",
+  "Drafting example code...",
   "Finalizing experiment graph..."
 ];
 
@@ -135,13 +136,24 @@ const App: React.FC = () => {
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Research Co-Pilot</span>
                 </h2>
                 <p className="text-base lg:text-xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
-                  Decode complex papers, extract methodologies, and generate implementation code instantly.
+                  Extract a paper’s methods, summarize its assumptions, and outline a possible implementation.
                   <span className="text-emerald-500/80 hidden sm:inline"> Research-Buddy accelerates your journey from reading to replicating.</span>
                 </p>
               </div>
 
               <div className="w-full max-w-md lg:max-w-lg mx-auto">
                 <FileUpload onFileSelect={handleFilesSelect} isLoading={false} />
+                <button
+                  type="button"
+                  className="mt-4 text-sm font-medium text-emerald-400 underline underline-offset-4"
+                  onClick={() => {
+                    setFiles([]);
+                    setResult(MOCK_ANALYSIS_RESULT);
+                    setStatus(AnalysisStatus.COMPLETE);
+                  }}
+                >
+                  Try a sample analysis
+                </button>
               </div>
             </div>
 
@@ -209,6 +221,11 @@ const App: React.FC = () => {
         {/* State: COMPLETE */}
         {status === AnalysisStatus.COMPLETE && result && (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+            {files.length === 0 && (
+              <p className="mb-4 text-sm text-emerald-300">
+                Sample analysis · This example uses saved output. Upload a document to generate your own.
+              </p>
+            )}
             <AnalysisDashboard result={result} files={files} />
           </div>
         )}

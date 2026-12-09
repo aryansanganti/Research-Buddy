@@ -62,10 +62,10 @@ export const MOCK_ANALYSIS_RESULT = {
     datasets: ["CIFAR-10"],
     preprocessing: ["Normalize", "RandomCrop", "RandomHorizontalFlip"],
     model_architecture: ["ResNet-18", "Global Avg Pool", "Linear(10)"],
-    training_procedure: ["SGD", "Cosine Annealing", "100 Epochs"],
+    training_procedure: ["SGD", "100 Epochs"],
     hyperparameters: { "learning_rate": 0.1, "batch_size": 128 },
     evaluation: ["Top-1 Accuracy"],
-    missing_details: ["Initialization method"],
+    missing_details: ["Random seed", "Initialization method", "Measured accuracy"],
     overall_confidence: 85
   },
   graph: {
