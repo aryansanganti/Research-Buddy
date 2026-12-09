@@ -19,6 +19,8 @@ const LOADING_STEPS = [
   "Finalizing experiment graph..."
 ];
 
+const isStaticDemo = import.meta.env.MODE === 'demo';
+
 const App: React.FC = () => {
   const [status, setStatus] = useState<AnalysisStatus>(AnalysisStatus.IDLE);
   const [result, setResult] = useState<AnalysisResult | null>(null);
@@ -142,7 +144,9 @@ const App: React.FC = () => {
               </div>
 
               <div className="w-full max-w-md lg:max-w-lg mx-auto">
-                <FileUpload onFileSelect={handleFilesSelect} isLoading={false} />
+                {isStaticDemo ? (
+                  <p className="text-sm text-slate-400">This public demo uses an example paper and saved analysis.</p>
+                ) : <FileUpload onFileSelect={handleFilesSelect} isLoading={false} />}
                 <button
                   type="button"
                   className="mt-4 text-sm font-medium text-emerald-400 underline underline-offset-4"
