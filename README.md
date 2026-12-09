@@ -2,6 +2,8 @@
 
 Research Buddy summarizes the methods in PDFs and images, draws a method graph, and suggests a replication outline. It uses Gemini to generate those suggestions. The code and estimates in an analysis need human review before use.
 
+[Try the public sample](https://aryansanganti.github.io/Research-Buddy/) · It runs without signing in or supplying an API key.
+
 ## Try it locally
 
 Use Node.js 22.18 or later.

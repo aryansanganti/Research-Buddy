@@ -3,7 +3,7 @@ import { Brain, Code2, Sparkles, Zap, GitBranch } from 'lucide-react';
 
 const features = [
     { icon: Brain, title: "Multimodal Core", desc: "Parses text, equations, and visual data for complete context.", color: "emerald" },
-    { icon: Code2, title: "Code Synthesis", desc: "Generates production-grade PyTorch code ready for execution.", color: "cyan" },
+    { icon: Code2, title: "Code Synthesis", desc: "Drafts example PyTorch code for review.", color: "cyan" },
     { icon: Sparkles, title: "Deep Analysis", desc: "Identifies contradictions and suggests experimental variants.", color: "violet" },
     { icon: Zap, title: "Context Aware", desc: "Links figures to methods with cross-reference understanding.", color: "amber" },
     { icon: GitBranch, title: "Auto-Refinement", desc: "Iteratively improves code based on static analysis.", color: "teal" },
